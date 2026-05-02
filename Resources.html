@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="SkyBridge Technologies Resources - Technical documentation, blog, and case studies.">
+    <title>Resources | SkyBridge Technologies</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <style>
+        .resources-hero {
+            padding: 180px 0 100px;
+            background: #f8fafc;
+            text-align: center;
+        }
+
+        .resources-grid-page {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin: 80px 0;
+        }
+
+        .resource-page-card {
+            background: white;
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+
+            .resource-page-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+            }
+
+            .resource-page-card .btn {
+                margin-top: 20px;
+            }
+
+            .blog-section-top {
+                padding-top: 180px;
+            }
+
+            /* Download Modal Styles */
+            .download-modal-window {
+                max-width: 500px;
+                padding: 50px;
+            }
+
+            .lead-form-container {
+                padding: 0;
+                text-align: center;
+            }
+
+            .lead-form-title {
+                font-size: 1.8rem;
+                margin-top: 10px;
+            }
+
+            .lead-form-desc {
+                color: #64748b;
+                margin-bottom: 30px;
+            }
+
+            .lead-form {
+                display: flex;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .lead-form-footer {
+                font-size: 0.8rem;
+                color: #94a3b8;
+                margin-top: 10px;
+            }
+
+            /* Ebook Accents */
+            .ebook-purple { background: linear-gradient(135deg, #6366f1, #a855f7); }
+            .ebook-cyan { background: linear-gradient(135deg, #0ea5e9, #2dd4bf); }
+
+            /* Tool Icon Accents */
+            .icon-cyan { background: rgba(0, 198, 255, 0.1) !important; color: #00c6ff !important; }
+            .icon-indigo { background: rgba(99, 102, 241, 0.1) !important; color: #6366f1 !important; }
+            .icon-purple { background: rgba(168, 85, 247, 0.1) !important; color: #a855f7 !important; }
+
+            /* Video Modal Styles */
+            .video-modal-window {
+                max-width: 900px;
+                padding: 30px;
+                background: #0f172a;
+            }
+
+            .video-aspect-container {
+                position: relative;
+                padding-bottom: 56.25%;
+                height: 0;
+                border-radius: 12px;
+                overflow: hidden;
+                background: #000;
+            }
+
+            .video-iframe {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+            }
+
+            @media (max-width: 768px) {
+                .resources-grid-page {
+                    grid-template-columns: 1fr;
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+
+        <!-- Header / Navigation (Same as Index) -->
+        <header id="header">
+            <nav class="container nav-wrapper">
+                <div class="logo-container">
+                    <div class="logo-placeholder">
+                        <svg width="32" height="32" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <rect width="40" height="40" rx="8" fill="url(#logo-gradient)" />
+                            <path d="M12 28L20 12L28 28" stroke="white" stroke-width="3" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                            <path d="M16 20H24" stroke="white" stroke-width="3" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                            <defs>
+                                <linearGradient id="logo-gradient" x1="0" y1="0" x2="40" y2="40"
+                                    gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#3D5AFE" />
+                                    <stop offset="1" stop-color="#00C6FF" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <a href="Index.html" class="brand-name">SkyBridge <span class="accent">Technologies</span></a>
+                </div>
+
+                <div class="nav-links-container" id="nav-links">
+                    <ul class="main-nav">
+                        <li class="has-dropdown" data-dropdown="solutions">
+                            <a href="Index.html#solutions" class="nav-item">Solutions <span class="nav-arrow"></span></a>
+                        </li>
+                        <li class="has-dropdown" data-dropdown="services">
+                            <a href="Index.html#services" class="nav-item">Services <span class="nav-arrow"></span></a>
+                        </li>
+                        <li class="has-dropdown" data-dropdown="resources">
+                            <a href="Resources.html" class="nav-item">Resources <span class="nav-arrow"></span></a>
+                        </li>
+                        <li><a href="Portfolio.html" class="nav-item">Portfolio</a></li>
+                    </ul>
+                    <div class="mobile-menu-actions">
+                        <a href="Admin.html" class="btn btn-outline">Admin</a>
+                        <button onclick="openSignInModal()" class="btn-text">Sign In</button>
+                        <a href="Index.html#contact" class="btn btn-primary">Get Started</a>
+                    </div>
+                </div>
+
+                <div class="nav-actions">
+                    <div id="public-actions" class="public-nav-group">
+                        <a href="Admin.html" class="btn btn-outline">Admin</a>
+                        <button id="header-signin" onclick="openSignInModal()" class="btn-text fade-in">Sign In</button>
+                        <a id="header-getstarted" href="Index.html#contact" class="btn btn-primary">Get Started</a>
+                    </div>
+                    <div class="user-profile-wrapper" id="user-profile-wrapper">
+                        <div class="user-profile" id="user-profile">
+                            <div class="user-avatar">JD</div>
+                            <span class="user-name">John Doe</span>
+                        </div>
+                        <div class="user-dropdown" id="user-dropdown">
+                            <div class="dropdown-item">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                                My Account
+                            </div>
+                            <div class="dropdown-item" id="settings-btn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                                Settings
+                            </div>
+                            <div class="dropdown-item logout" id="logout-btn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                                Log Out
+                            </div>
+                        </div>
+                    </div>
+                    <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                        <span class="bar"></span>
+                    </button>
+                </div>
+            </nav>
+
+            <!-- Dropdown Popover Container -->
+            <div class="dropdown-popover" id="dropdown-popover">
+                <div class="popover-bg"></div>
+                <div class="popover-arrow"></div>
+                <div class="popover-content">
+                    <!-- Solutions Dropdown -->
+                    <div class="dropdown-section" data-section="solutions">
+                        <div class="dropdown-grid">
+                            <div class="grid-item">
+                                <div class="item-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                                    </svg></div>
+                                <div class="item-text">
+                                    <h3>Cloud Modernization</h3>
+                                    <p>Bridge legacy systems with scalable cloud tech.</p>
+                                </div>
+                            </div>
+                            <div class="grid-item">
+                                <div class="item-icon cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path
+                                            d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                                    </svg></div>
+                                <div class="item-text">
+                                    <h3>AI & Integration</h3>
+                                    <p>Implement intelligent layers for automation.</p>
+                                </div>
+                            </div>
+                            <div class="grid-item">
+                                <div class="item-icon purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                                        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                                    </svg></div>
+                                <div class="item-text">
+                                    <h3>Cyber Security</h3>
+                                    <p>Proactive defense for digital assets.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Services Dropdown -->
+                    <div class="dropdown-section" data-section="services">
+                        <div class="simple-list">
+                            <div class="list-item">
+                                <div class="item-icon small blue"></div>
+                                <span>Software Development</span>
+                            </div>
+                            <div class="list-item">
+                                <div class="item-icon small cyan"></div>
+                                <span>UI/UX Interface Design</span>
+                            </div>
+                            <div class="list-item">
+                                <div class="item-icon small purple"></div>
+                                <span>Digital Transformation</span>
+                            </div>
+                            <div class="list-item">
+                                <div class="item-icon small indigo"></div>
+                                <span>Technical Consulting</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Resources Dropdown -->
+                    <div class="dropdown-section" data-section="resources">
+                        <div class="resources-layout">
+                            <div class="main-links">
+                                <div class="grid-item compact">
+                                    <div class="item-icon blue small"></div>
+                                    <span>Documentation</span>
+                                </div>
+                                <div class="grid-item compact">
+                                    <div class="item-icon cyan small"></div>
+                                    <span>API Reference</span>
+                                </div>
+                            </div>
+                            <div class="side-content">
+                                <h4>Latest from SkyBridge</h4>
+                                <p>Scaling AI in 2024: A comprehensive guide.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main id="main-content">
+            <section class="blog-section blog-section-top">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <span class="section-tagline">Insights</span>
+                    <h2 class="section-title">Latest <span class="text-gradient">Articles</span></h2>
+                    <p class="section-subtitle">Deep dives, tutorials, and engineering insights updated weekly.</p>
+                </div>
+
+                <div class="blog-grid fade-in">
+                    <article class="blog-card" data-article-id="cloud">
+                        <div class="blog-image">
+                            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=800" alt="Cloud Architecture">
+                        </div>
+                        <div class="blog-body">
+                            <span class="blog-tag">Cloud</span>
+                            <h3>Scaling Multi-Cloud Infrastructure</h3>
+                            <p>Learn how to manage complexity across AWS and Azure environments.</p>
+                            <a href="javascript:void(0)" class="blog-link">Read Article <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+                        </div>
+                    </article>
+
+                    <article class="blog-card" data-article-id="security">
+                        <div class="blog-image">
+                            <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=800" alt="Cyber Security">
+                        </div>
+                        <div class="blog-body">
+                            <span class="blog-tag">Security</span>
+                            <h3>The Zero Trust Security Framework</h3>
+                            <p>Why modern enterprises are moving away from traditional perimeters.</p>
+                            <a href="javascript:void(0)" class="blog-link">Read Article <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+                        </div>
+                    </article>
+
+                    <article class="blog-card" data-article-id="ai">
+                        <div class="blog-image">
+                            <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=800" alt="AI Insights">
+                        </div>
+                        <div class="blog-body">
+                            <span class="blog-tag">AI / ML</span>
+                            <h3>Integrating LLMs into Software</h3>
+                            <p>A technical guide to leveraging large language models in your apps.</p>
+                            <a href="javascript:void(0)" class="blog-link">Read Article <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+                        </div>
+                    </article>
+
+                    <article class="blog-card" data-article-id="design">
+                        <div class="blog-image">
+                            <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&q=80&w=800" alt="UIUX Design">
+                        </div>
+                        <div class="blog-body">
+                            <span class="blog-tag">UI/UX</span>
+                            <h3>Design Patterns for Enterprise</h3>
+                            <p>How we build intuitive interfaces for complex dashboard systems.</p>
+                            <a href="javascript:void(0)" class="blog-link">Read Article <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="ebooks-section">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <span class="section-tagline">Gated Content</span>
+                    <h2 class="section-title">Guides & <span class="text-gradient">Whitepapers</span></h2>
+                    <p class="section-subtitle">Deep technical insights and strategic blueprints for the modern enterprise.</p>
+                </div>
+
+                <div class="ebook-grid fade-in">
+                    <div class="ebook-card">
+                        <div class="ebook-preview">Cloud Migrate 2024</div>
+                        <h3>The Cloud Migration Toolkit</h3>
+                        <p>A 50-page guide to reducing downtime during large-scale enterprise migrations.</p>
+                        <button onclick="openDownloadModal('The Cloud Migration Toolkit')" class="btn btn-outline ebook-btn">Download PDF</button>
+                    </div>
+
+                    <div class="ebook-card">
+                        <div class="ebook-preview ebook-purple">Security Blueprints</div>
+                        <h3>Zero-Trust for SMBs</h3>
+                        <p>Implementing high-end security structures on a mid-sized business budget.</p>
+                        <button onclick="openDownloadModal('Zero-Trust for SMBs')" class="btn btn-outline ebook-btn">Download PDF</button>
+                    </div>
+
+                    <div class="ebook-card">
+                        <div class="ebook-preview ebook-cyan">AI Roadmap</div>
+                        <h3>AI Integration Roadmap</h3>
+                        <p>Strategic steps for C-suite leaders to integrate Generative AI securely and profitably.</p>
+                        <button onclick="openDownloadModal('AI Integration Roadmap')" class="btn btn-outline ebook-btn">Download PDF</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tools-section">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <span class="section-tagline">Actionable Resources</span>
+                    <h2 class="section-title">Templates & <span class="text-gradient">Tools</span></h2>
+                    <p class="section-subtitle">Practical utilities to help you audit, baseline, and optimize your systems today.</p>
+                </div>
+
+                <div class="tools-grid fade-in">
+                    <div class="tool-card">
+                        <div class="tool-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+                        <h3>Security Audit</h3>
+                        <p>A comprehensive checklist for zero-trust network assessment.</p>
+                        <button onclick="openTool('audit-checklist')" class="btn btn-outline tool-btn">Open Checklist</button>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-icon" class="icon-cyan"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+                        <h3>Cloud Budget</h3>
+                        <p>Calculate your estimated infrastructure costs across multiple providers.</p>
+                        <button onclick="openTool('cloud-calculator')" class="btn btn-outline tool-btn">Explore Tool</button>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-icon" class="icon-indigo"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></div>
+                        <h3>API Blueprint</h3>
+                        <p>Standardized templates for RESTful endpoint design and security.</p>
+                        <button onclick="openTool('api-blueprint')" class="btn btn-outline tool-btn">View Template</button>
+                    </div>
+
+                    <div class="tool-card">
+                        <div class="tool-icon" class="icon-purple"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+                        <h3>Team Velocity</h3>
+                        <p>Agile tracking metrics for measuring engineering delivery speed.</p>
+                        <button onclick="openTool('dev-velocity')" class="btn btn-outline tool-btn">Access Tracker</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="news-section">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <span class="section-tagline">What's New</span>
+                    <h2 class="section-title">News & <span class="text-gradient">Updates</span></h2>
+                    <p class="section-subtitle">Real-time milestones and company announcements from our team.</p>
+                </div>
+
+                <div class="news-feed fade-in">
+                    <div class="news-feed-item" data-article-id="news-emea">
+                        <div class="news-date">April 02, 2024</div>
+                        <div class="news-content">
+                            <span class="news-tag announcement">Announcement</span>
+                            <h3>Expanding Operations to EMEA Regions</h3>
+                            <p>SkyBridge is proud to announce the opening of our new regional HQ in London, bringing our cloud expertise closer to our European partners.</p>
+                            <a href="javascript:void(0)" class="btn-text">Read More <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+                        </div>
+                    </div>
+
+                    <div class="news-feed-item" data-article-id="news-bridge-2">
+                        <div class="news-date">March 28, 2024</div>
+                        <div class="news-content">
+                            <span class="news-tag product">Product Update</span>
+                            <h3>Introducing Bridge-AI 2.0</h3>
+                            <p>Our flagship AI integration engine just got 40% faster. New features include native RAG support and improved latency for streaming LLM responses.</p>
+                            <a href="javascript:void(0)" class="btn-text">Read More <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+                        </div>
+                    </div>
+
+                    <div class="news-feed-item" data-article-id="news-innovator">
+                        <div class="news-date">March 20, 2024</div>
+                        <div class="news-content">
+                            <span class="news-tag announcement">Company</span>
+                            <h3>SkyBridge Named 'Innovator of the Year'</h3>
+                            <p>We are honored to receive the 2024 Tech Excellence Award for our work in cloud security and zero-trust modernization.</p>
+                            <a href="javascript:void(0)" class="btn-text">Read More <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cases-section">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <span class="section-tagline">Proving Results</span>
+                    <h2 class="section-title">Case Studies & <span class="text-gradient">Success Stories</span></h2>
+                    <p class="section-subtitle">Real-world impact across finance, logistics, and healthcare sectors.</p>
+                </div>
+
+                <div class="cases-grid fade-in">
+                    <div class="case-card" onclick="openCase('fintech-scale')">
+                        <div class="case-logo">
+                            <div class="logo-icon blue-grad">G</div>
+                            <span class="logo-text">Global FinTech</span>
+                        </div>
+                        <div class="result-badge">+300% Scaling</div>
+                        <h3>Scaling to 300% Traffic</h3>
+                        <p>How we modernized legacy infrastructure to handle massive user surges without downtime.</p>
+                        <span class="case-link">View Success Story <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                    </div>
+
+                    <div class="case-card" onclick="openCase('eco-logistics')">
+                        <div class="case-logo">
+                            <div class="logo-icon cyan-grad">E</div>
+                            <span class="logo-text">EcoLogistics</span>
+                        </div>
+                        <div class="result-badge">-20% Fuel Costs</div>
+                        <h3>AI Route Optimization</h3>
+                        <p>Leveraging Bridge-AI 2.0 to reduce fuel consumption and operational inefficiencies.</p>
+                        <span class="case-link">View Success Story <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                    </div>
+
+                    <div class="case-card" onclick="openCase('health-sync')">
+                        <div class="case-logo">
+                            <div class="logo-icon purple-grad">H</div>
+                            <span class="logo-text">HealthSync</span>
+                        </div>
+                        <div class="result-badge">Zero Breaches</div>
+                        <h3>Zero-Trust Modernization</h3>
+                        <p>Securing patient data across 40+ facilities with a next-gen security framework.</p>
+                        <span class="case-link">View Success Story <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="videos-section">
+            <div class="container">
+                <div class="section-header fade-in">
+                    <span class="section-tagline">On-Demand Training</span>
+                    <h2 class="section-title">Videos & <span class="text-gradient">Tutorials</span></h2>
+                    <p class="section-subtitle">Visual deep-dives and engineering masterclasses from our leading architects.</p>
+                </div>
+
+                <div class="video-grid fade-in">
+                    <div class="video-card" onclick="openVideo('migration-masterclass')">
+                        <div class="video-thumbnail">
+                            <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=800" alt="AWS Cloud">
+                            <div class="play-btn"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
+                        </div>
+                        <div class="video-info">
+                            <h3>AWS Architecture Masterclass</h3>
+                            <div class="video-meta">
+                                <span>Official Training</span>
+                                <span class="video-duration"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 45:12</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="video-card" onclick="openVideo('ai-integration-demo')">
+                        <div class="video-thumbnail">
+                            <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=800" alt="GPT-4o Showcase">
+                            <div class="play-btn"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
+                        </div>
+                        <div class="video-info">
+                            <h3>GPT-4o: The Future of AI</h3>
+                            <div class="video-meta">
+                                <span>OpenAI Showcase</span>
+                                <span class="video-duration"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 12:45</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="video-card" onclick="openVideo('security-setup')">
+                        <div class="video-thumbnail">
+                            <img src="https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&q=80&w=800" alt="Microsoft Security">
+                            <div class="play-btn"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
+                        </div>
+                        <div class="video-info">
+                            <h3>Microsoft Zero Trust Security</h3>
+                            <div class="video-meta">
+                                <span>Security Masterclass</span>
+                                <span class="video-duration"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 28:10</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section (Consistent with Index) -->
+        <section class="cta-section">
+            <div class="container">
+                <div class="cta-wrapper fade-in">
+                    <div class="cta-content">
+                        <h2>Ready to <span class="text-white">bridge the future?</span></h2>
+                        <p>Join hundreds of enterprise teams building the next generation of digital infrastructure.
+                            Let's build your bridge to success together.</p>
+                        <div class="cta-btns">
+                            <button onclick="openSignInModal()" class="btn btn-primary btn-lg">Get Started Now <svg
+                                    class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2.5">
+                                    <path d="M5 12h14M12 5l7 7-7 7" />
+                                </svg></button>
+                            <a href="Index.html#contact" class="btn btn-outline-white btn-lg">Contact Sales</a>
+                        </div>
+                    </div>
+                    <div class="cta-visual">
+                        <div class="abstract-connector">
+                            <div class="dot"></div>
+                            <div class="line"></div>
+                            <div class="dot second"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer (Same as Index) -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <div class="logo-container">
+                    <div class="logo-placeholder">
+                        <svg width="24" height="24" viewBox="0 0 40 40" fill="none">
+                            <rect width="40" height="40" rx="8" fill="url(#footer-logo-gradient)" />
+                            <path d="M12 28L20 12L28 28" stroke="white" stroke-width="3" />
+                            <defs>
+                                <linearGradient id="footer-logo-gradient" x1="0" y1="0" x2="40" y2="40">
+                                    <stop stop-color="#3D5AFE" />
+                                    <stop offset="1" stop-color="#00C6FF" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <span class="brand-name">SkyBridge <span class="accent">Technologies</span></span>
+                </div>
+                <p class="footer-desc">Building the infrastructure for the digital era since 2020.</p>
+            </div>
+
+            <div class="footer-links">
+                <h4>Products</h4>
+                <ul>
+                    <li><a href="#">Bridge API</a></li>
+                    <li><a href="#">Cloud Sync</a></li>
+                    <li><a href="#">Security Shield</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2024 SkyBridge Technologies. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#">Twitter</a>
+                <a href="#">LinkedIn</a>
+                <a href="#">GitHub</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Article Modal Overlay -->
+    <div class="modal-overlay" id="article-modal">
+        <div class="modal-window">
+            <button class="modal-close" aria-label="Close article">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            <img src="" alt="" class="modal-hero">
+            <div class="modal-article-content">
+                <span class="modal-tag">Category</span>
+                <h2 class="modal-title">Article Title</h2>
+                <div class="modal-meta">
+                    <span class="modal-date">Date</span>
+                    <span class="modal-read-time">Read Time</span>
+                </div>
+                <div class="modal-body">
+                    <!-- Content injected via main.js -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Download / Lead Capture Modal -->
+    <div class="modal-overlay" id="download-modal">
+        <div class="modal-window download-modal-window">
+            <button class="modal-close" onclick="closeDownloadModal()" title="Close">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            <div class="modal-article-content lead-form-container">
+                <span class="modal-tag">Free Resource</span>
+                <h2 class="modal-title lead-form-title">Download Document</h2>
+                <p class="lead-form-desc">Enter your business email to receive the full PDF guide instantly.</p>
+                <form id="lead-form" class="contact-form lead-form">
+                    <input type="text" placeholder="Full Name" required class="form-input">
+                    <input type="email" placeholder="Business Email" required class="form-input">
+                    <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">Get the Guide</button>
+                    <p class="lead-form-footer">We respect your privacy. No spam, ever.</p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Modal -->
+    <div class="modal-overlay" id="video-modal">
+        <div class="modal-window video-modal-window">
+            <button class="modal-close" onclick="closeVideo()" title="Close Video">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            <div class="video-modal-content">
+                <h2 class="modal-title" style="color: white; margin-bottom: 20px;">Video Title</h2>
+                <div class="video-container video-aspect-container">
+                    <iframe class="video-player-frame video-iframe" title="Video Player Content" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth / Sign-in Modal -->
+    <div class="modal-overlay" id="auth-modal">
+        <div class="modal-window auth-modal-window">
+            <button class="modal-close" onclick="closeSignInModal()" title="Close">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            <div class="auth-header">
+                <h2>Welcome Back</h2>
+                <p>Sign in to your SkyBridge account</p>
+            </div>
+            
+            <div class="social-auth">
+                <button class="social-btn" id="google-login">
+                    <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"/><path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"/><path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"/><path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571l6.19,5.238C40.483,35.535,44,30.349,44,24C44,22.659,43.862,21.35,43.611,20.083z"/></svg>
+                    Continue with Google
+                </button>
+                <button class="social-btn" id="github-login">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.362.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                    Continue with GitHub
+                </button>
+            </div>
+
+            <div class="auth-divider">
+                <span>OR</span>
+            </div>
+
+            <form id="auth-form" class="contact-form auth-form">
+                <input type="email" placeholder="Business Email" required class="form-input">
+                <input type="password" placeholder="Password" required class="form-input">
+                <button type="submit" class="btn btn-primary btn-lg">Sign In</button>
+                <div class="auth-footer">
+                    <p>Don't have an account? <a href="javascript:void(0)">Start Free Trial</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal-overlay" id="settings-modal">
+        <div class="modal-window settings-modal-window">
+            <button class="modal-close" onclick="closeSettingsModal()" title="Close">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            <div class="settings-header">
+                <h2>Account Settings</h2>
+                <p>Manage your bridge preferences and infrastructure details.</p>
+            </div>
+            <div class="settings-body">
+                <div class="settings-section">
+                    <h3>General Profile</h3>
+                    <div class="settings-row">
+                        <div class="settings-field">
+                            <label for="settings-name">Display Name</label>
+                            <input type="text" class="form-input" id="settings-name" value="John Doe" placeholder="e.g. Alexander Pierce">
+                        </div>
+                        <div class="settings-field">
+                            <label for="settings-org">Organization Name</label>
+                            <input type="text" class="form-input" id="settings-org" placeholder="e.g. SkyBridge Enterprise Ltd.">
+                        </div>
+                        <div class="settings-field">
+                            <label for="settings-workspace">Default Workspace</label>
+                            <input type="text" class="form-input" id="settings-workspace" value="Main Infrastructure" placeholder="e.g. Core-Production-Cluster">
+                        </div>
+                    </div>
+                </div>
+                <div class="settings-section">
+                    <h3>Infrastructure & Integration</h3>
+                    <div class="settings-row">
+                        <div class="settings-field">
+                            <label for="settings-region">Primary Infrastructure Region</label>
+                            <input type="text" class="form-input" id="settings-region" placeholder="e.g. AWS us-east-1 (N. Virginia)">
+                        </div>
+                        <div class="settings-field">
+                            <label for="settings-api">API Visibility Mode</label>
+                            <select class="form-input" id="settings-api" aria-label="API Key Visibility">
+                                <option>Hidden (Always mask)</option>
+                                <option>Show on hover</option>
+                                <option>Public (For local dev)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="settings-footer">
+                <button class="btn btn-outline" onclick="closeSettingsModal()">Cancel</button>
+                <button class="btn btn-primary" id="save-settings-btn">Save Changes</button>
+            </div>
+        </div>
+    </div>
+    <script src="main.js"></script>
+</body>
+
+</html>

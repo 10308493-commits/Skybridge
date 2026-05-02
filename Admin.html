@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="SkyBridge Technologies Admin - Internal overview, project status, and operational controls.">
+    <title>Admin | SkyBridge Technologies</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+    <style>
+        :root {
+            --admin-bg: #f3f6fb;
+            --admin-surface: rgba(255, 255, 255, 0.84);
+            --admin-border: rgba(148, 163, 184, 0.22);
+            --admin-shadow: 0 28px 80px rgba(15, 23, 42, 0.10);
+            --admin-deep: #0f172a;
+            --admin-muted: #5b6b82;
+            --admin-accent: #2563eb;
+            --admin-accent-soft: rgba(37, 99, 235, 0.10);
+        }
+
+        .admin-hero {
+            position: relative;
+            padding: 168px 0 64px;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at top left, rgba(37, 99, 235, 0.20), transparent 34%),
+                radial-gradient(circle at top right, rgba(14, 165, 233, 0.18), transparent 28%),
+                linear-gradient(180deg, #eef4ff 0%, #f8fbff 48%, #f3f6fb 100%);
+        }
+
+        .admin-shell {
+            position: relative;
+            padding: 0 0 110px;
+            background:
+                radial-gradient(circle at bottom right, rgba(37, 99, 235, 0.08), transparent 28%),
+                var(--admin-bg);
+        }
+
+        .admin-hero::before,
+        .admin-shell::before {
+            content: "";
+            position: absolute;
+            inset: auto auto 0 50%;
+            width: 620px;
+            height: 620px;
+            transform: translateX(-50%);
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.55), transparent 68%);
+            pointer-events: none;
+            filter: blur(8px);
+        }
+
+        .admin-hero-layout {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
+            gap: 28px;
+            align-items: stretch;
+        }
+
+        .admin-hero-copy {
+            padding: 18px 0 8px;
+        }
+
+        .admin-hero-copy .section-title {
+            max-width: 12ch;
+            margin-bottom: 20px;
+            font-size: clamp(2.7rem, 5vw, 4.7rem);
+            line-height: 0.96;
+            letter-spacing: -0.05em;
+        }
+
+        .admin-hero-copy .section-subtitle {
+            max-width: 640px;
+            color: var(--admin-muted);
+            font-size: 1.08rem;
+        }
+
+        .admin-badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .admin-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+            color: var(--admin-deep);
+            font-size: 0.92rem;
+            font-weight: 600;
+        }
+
+        .admin-badge span {
+            color: var(--admin-accent);
+            font-weight: 800;
+        }
+
+        .admin-hero-card {
+            position: relative;
+            z-index: 1;
+            padding: 28px;
+            border-radius: 32px;
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.92));
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 32px 90px rgba(15, 23, 42, 0.20);
+            color: #e2e8f0;
+        }
+
+        .hero-card-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 18px;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .hero-card-top h3 {
+            margin: 0 0 8px;
+            color: #fff;
+            font-size: 1.2rem;
+        }
+
+        .hero-card-top p {
+            margin: 0;
+            color: #cbd5e1;
+        }
+
+        .hero-card-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 14px;
+            border-radius: 999px;
+            background: rgba(56, 189, 248, 0.10);
+            color: #7dd3fc;
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            white-space: nowrap;
+        }
+
+        .hero-card-chip::before {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #38bdf8;
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+        }
+
+        .hero-score-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .hero-score-card {
+            padding: 18px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+        }
+
+        .hero-score-card small {
+            display: block;
+            color: #cbd5e1;
+            margin-bottom: 8px;
+        }
+
+        .hero-score-card strong {
+            font-size: 1.8rem;
+            color: #fff;
+        }
+
+        .hero-score-card span {
+            display: block;
+            margin-top: 8px;
+            color: #94a3b8;
+            font-size: 0.88rem;
+        }
+
+        .hero-timeline {
+            display: grid;
+            gap: 12px;
+        }
+
+        .hero-timeline-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 14px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            color: #cbd5e1;
+        }
+
+        .hero-timeline-item:first-child {
+            border-top: 0;
+            padding-top: 0;
+        }
+
+        .admin-grid {
+            display: grid;
+            grid-template-columns: minmax(320px, 0.92fr) minmax(0, 1.08fr);
+            gap: 30px;
+            align-items: start;
+            position: relative;
+            z-index: 1;
+        }
+
+        .admin-panel,
+        .admin-metric {
+            background: var(--admin-surface);
+            border: 1px solid var(--admin-border);
+            border-radius: 28px;
+            box-shadow: var(--admin-shadow);
+            backdrop-filter: blur(18px);
+        }
+
+        .admin-panel {
+            padding: 34px;
+        }
+
+        .admin-panel-stack {
+            display: grid;
+            gap: 24px;
+        }
+
+        .admin-panel h3,
+        .admin-metric h3 {
+            margin: 0 0 10px;
+            color: var(--admin-deep);
+        }
+
+        .admin-panel p,
+        .admin-metric p,
+        .admin-list li,
+        .admin-table td,
+        .admin-table th {
+            color: var(--admin-muted);
+        }
+
+        .admin-list {
+            margin: 24px 0 0;
+            padding: 0;
+            list-style: none;
+            display: grid;
+            gap: 16px;
+        }
+
+        .admin-list li {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+        }
+
+        .admin-list li:last-child {
+            padding-bottom: 0;
+            border-bottom: 0;
+        }
+
+        .admin-status {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 12px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+
+        .admin-status.live {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .admin-status.pending {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .admin-status.review {
+            background: #dbeafe;
+            color: #1d4ed8;
+        }
+
+        .admin-side {
+            display: grid;
+            gap: 30px;
+        }
+
+        .admin-side-top {
+            display: grid;
+            grid-template-columns: 1.25fr 0.75fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        .admin-side-stack {
+            display: grid;
+            gap: 24px;
+        }
+
+        .admin-side-bottom {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+            align-items: start;
+        }
+
+        .admin-metric {
+            padding: 28px;
+        }
+
+        .mini-admin-card {
+            margin-top: 18px;
+            padding: 18px 20px;
+            border-radius: 18px;
+            background: rgba(37, 99, 235, 0.08);
+            border: 1px solid rgba(37, 99, 235, 0.14);
+        }
+
+        .mini-admin-card h4 {
+            margin: 0 0 8px;
+            color: var(--admin-deep);
+            font-size: 1rem;
+        }
+
+        .mini-admin-card p {
+            margin: 0;
+            color: var(--admin-muted);
+            font-size: 0.92rem;
+            line-height: 1.6;
+        }
+
+        .metric-value {
+            margin: 12px 0 8px;
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: var(--admin-deep);
+        }
+
+        .admin-table-wrap {
+            overflow-x: auto;
+            margin-top: 24px;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .admin-table th,
+        .admin-table td {
+            text-align: left;
+            padding: 16px 12px;
+            border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+        }
+
+        .admin-table th {
+            color: var(--admin-deep);
+            font-size: 0.95rem;
+        }
+
+        .admin-form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin-top: 24px;
+        }
+
+        .admin-field {
+            display: grid;
+            gap: 10px;
+        }
+
+        .admin-field.full {
+            grid-column: 1 / -1;
+        }
+
+        .admin-field label {
+            font-weight: 700;
+            color: var(--admin-deep);
+        }
+
+        .admin-field textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .admin-upload-note,
+        .admin-helper {
+            margin: 0;
+            color: var(--admin-muted);
+            font-size: 0.92rem;
+        }
+
+        .admin-form-actions {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            margin-top: 24px;
+        }
+
+        .admin-projects-list {
+            margin-top: 24px;
+            display: grid;
+            gap: 16px;
+        }
+
+        .admin-project-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 18px 20px;
+            border: 1px solid rgba(148, 163, 184, 0.2);
+            border-radius: 18px;
+            background: rgba(248, 250, 252, 0.9);
+        }
+
+        .admin-project-item h4 {
+            margin: 0 0 6px;
+            color: var(--admin-deep);
+        }
+
+        .admin-project-item p {
+            margin: 0;
+        }
+
+        .admin-project-actions {
+            display: flex;
+            align-items: center;
+        }
+
+        .admin-empty {
+            display: none;
+            margin-top: 24px;
+            padding: 18px 20px;
+            border-radius: 18px;
+            border: 1px dashed rgba(148, 163, 184, 0.35);
+            color: #64748b;
+            text-align: center;
+        }
+
+        @media (max-width: 920px) {
+            .admin-hero-layout,
+            .admin-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-side-top {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-side-bottom {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .admin-hero {
+                padding: 130px 0 40px;
+            }
+
+            .hero-score-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-project-item {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header id="header">
+        <nav class="container nav-wrapper">
+            <div class="logo-container">
+                <div class="logo-placeholder">
+                    <svg width="32" height="32" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="40" height="40" rx="8" fill="url(#logo-gradient)" />
+                        <path d="M12 28L20 12L28 28" stroke="white" stroke-width="3" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M16 20H24" stroke="white" stroke-width="3" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <defs>
+                            <linearGradient id="logo-gradient" x1="0" y1="0" x2="40" y2="40"
+                                gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#3D5AFE" />
+                                <stop offset="1" stop-color="#00C6FF" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <a href="index.html" class="brand-name" style="text-decoration: none;">SkyBridge <span
+                        class="accent">Technologies</span></a>
+            </div>
+
+            <div class="nav-links-container" id="nav-links">
+                <ul class="main-nav">
+                    <li class="has-dropdown" data-dropdown="solutions">
+                        <a href="index.html#solutions" class="nav-item">Solutions <span class="nav-arrow"></span></a>
+                    </li>
+                    <li class="has-dropdown" data-dropdown="services">
+                        <a href="index.html#services" class="nav-item">Services <span class="nav-arrow"></span></a>
+                    </li>
+                    <li class="has-dropdown" data-dropdown="resources">
+                        <a href="Resources.html" class="nav-item">Resources <span class="nav-arrow"></span></a>
+                    </li>
+                    <li><a href="Portfolio.html" class="nav-item">Portfolio</a></li>
+                </ul>
+                <div class="mobile-menu-actions">
+                    <a href="Admin.html" class="btn btn-outline">Admin</a>
+                    <button onclick="openSignInModal()" class="btn-text">Sign In</button>
+                    <a href="index.html#contact" class="btn btn-primary">Get Started</a>
+                </div>
+            </div>
+
+            <div class="nav-actions">
+                <div id="public-actions" class="public-nav-group fade-in">
+                    <a href="Admin.html" class="btn btn-outline">Admin</a>
+                    <button id="header-signin" onclick="openSignInModal()" class="btn-text">Sign In</button>
+                    <a id="header-getstarted" href="index.html#contact" class="btn btn-primary">Get Started</a>
+                </div>
+                <div class="user-profile-wrapper" id="user-profile-wrapper">
+                    <div class="user-profile" id="user-profile">
+                        <div class="user-avatar">AD</div>
+                        <span class="user-name">Admin Desk</span>
+                    </div>
+                    <div class="user-dropdown" id="user-dropdown">
+                        <div class="dropdown-item">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                <circle cx="12" cy="7" r="4" />
+                            </svg>
+                            My Account
+                        </div>
+                        <div class="dropdown-item" id="settings-btn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="12" cy="12" r="3" />
+                                <path
+                                    d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                            </svg>
+                            Settings
+                        </div>
+                        <div class="dropdown-item logout" id="logout-btn">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                                <polyline points="16 17 21 12 16 7" />
+                                <line x1="21" y1="12" x2="9" y2="12" />
+                            </svg>
+                            Log Out
+                        </div>
+                    </div>
+                </div>
+                <button class="menu-toggle" id="menu-toggle" aria-label="Toggle menu">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </nav>
+
+        <div class="dropdown-popover" id="dropdown-popover">
+            <div class="popover-bg"></div>
+            <div class="popover-arrow"></div>
+            <div class="popover-content">
+                <div class="dropdown-section" data-section="solutions">
+                    <div class="dropdown-grid">
+                        <div class="grid-item">
+                            <div class="item-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                                </svg></div>
+                            <div class="item-text">
+                                <h3>Cloud Modernization</h3>
+                                <p>Bridge legacy systems with scalable cloud tech.</p>
+                            </div>
+                        </div>
+                        <div class="grid-item">
+                            <div class="item-icon cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path
+                                        d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+                                </svg></div>
+                            <div class="item-text">
+                                <h3>AI & Integration</h3>
+                                <p>Implement intelligent layers for automation.</p>
+                            </div>
+                        </div>
+                        <div class="grid-item">
+                            <div class="item-icon purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                                    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                                </svg></div>
+                            <div class="item-text">
+                                <h3>Cyber Security</h3>
+                                <p>Proactive defense for digital assets.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dropdown-section" data-section="services">
+                    <div class="simple-list">
+                        <div class="list-item">
+                            <div class="item-icon small blue"></div>
+                            <span>Software Development</span>
+                        </div>
+                        <div class="list-item">
+                            <div class="item-icon small cyan"></div>
+                            <span>UI/UX Interface Design</span>
+                        </div>
+                        <div class="list-item">
+                            <div class="item-icon small purple"></div>
+                            <span>Digital Transformation</span>
+                        </div>
+                        <div class="list-item">
+                            <div class="item-icon small indigo"></div>
+                            <span>Technical Consulting</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dropdown-section" data-section="resources">
+                    <div class="resources-layout">
+                        <div class="main-links">
+                            <div class="grid-item compact">
+                                <div class="item-icon blue small"></div>
+                                <span>Documentation</span>
+                            </div>
+                            <div class="grid-item compact">
+                                <div class="item-icon cyan small"></div>
+                                <span>API Reference</span>
+                            </div>
+                        </div>
+                        <div class="side-content">
+                            <h4>Latest from SkyBridge</h4>
+                            <p>Scaling AI in 2024: A comprehensive guide.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <section class="admin-hero fade-in">
+            <div class="container admin-hero-layout">
+                <div class="admin-hero-copy">
+                    <span class="section-tagline">Admin Panel</span>
+                    <h1 class="section-title">Premium Control For <span class="text-gradient">Portfolio Operations</span></h1>
+                    <p class="section-subtitle">Manage launches, upload new projects, and monitor publishing health from a sharper admin workspace built for visibility.</p>
+                    <div class="admin-badge-row">
+                        <div class="admin-badge"><span>04</span> projects tracked</div>
+                        <div class="admin-badge"><span>01</span> live experience</div>
+                        <div class="admin-badge"><span>03</span> pending launches</div>
+                    </div>
+                </div>
+                <div class="admin-hero-card">
+                    <div class="hero-card-top">
+                        <div>
+                            <h3>Executive Snapshot</h3>
+                            <p>Publishing quality, launch pace, and admin activity in one premium view.</p>
+                        </div>
+                        <span class="hero-card-chip">Live Sync</span>
+                    </div>
+                    <div class="hero-score-grid">
+                        <div class="hero-score-card">
+                            <small>Readiness</small>
+                            <strong>76%</strong>
+                            <span>Launch pipeline</span>
+                        </div>
+                        <div class="hero-score-card">
+                            <small>Assets</small>
+                            <strong>91%</strong>
+                            <span>Creative coverage</span>
+                        </div>
+                        <div class="hero-score-card">
+                            <small>Actions</small>
+                            <strong>18</strong>
+                            <span>Today</span>
+                        </div>
+                    </div>
+                    <div class="hero-timeline">
+                        <div class="hero-timeline-item">
+                            <span>Portfolio sync completed</span>
+                            <span>Now</span>
+                        </div>
+                        <div class="hero-timeline-item">
+                            <span>New asset batch approved</span>
+                            <span>08 min</span>
+                        </div>
+                        <div class="hero-timeline-item">
+                            <span>Admin upload queue refreshed</span>
+                            <span>14 min</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="admin-shell fade-in delay-1">
+            <div class="container admin-grid">
+                <div class="admin-panel-stack">
+                    <div class="admin-panel">
+                        <h3>Project Delivery Queue</h3>
+                        <p>Current publishing states for the portfolio projects shown on the public site.</p>
+                        <ul class="admin-list">
+                            <li>
+                                <span>Hub Mart E-commerce Platform</span>
+                                <span class="admin-status pending">Not Yet Hosted</span>
+                            </li>
+                            <li>
+                                <span>SkyFlow Client Portal</span>
+                                <span class="admin-status pending">Not Yet Hosted</span>
+                            </li>
+                            <li>
+                                <span>Elevate Brand Identity</span>
+                                <span class="admin-status live">Live</span>
+                            </li>
+                            <li>
+                                <span>BridgeOps Analytics Suite</span>
+                                <span class="admin-status pending">Not Yet Hosted</span>
+                            </li>
+                        </ul>
+
+                        <div class="admin-table-wrap">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Area</th>
+                                        <th>Status</th>
+                                        <th>Owner</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Portfolio publishing</td>
+                                        <td>Active</td>
+                                        <td>Admin Desk</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Resource updates</td>
+                                        <td>In review</td>
+                                        <td>Content Team</td>
+                                    </tr>
+                                    <tr>
+                                        <td>User settings</td>
+                                        <td>Operational</td>
+                                        <td>Platform Ops</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="admin-metric">
+                        <h3>Live Projects</h3>
+                        <p class="metric-value">01</p>
+                        <p>One portfolio project currently routes to a hosted experience.</p>
+                        <div class="mini-admin-card">
+                            <h4>Current Live Project</h4>
+                            <p>Elevate Brand Identity is the only active portfolio experience currently routing visitors to a hosted destination.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-side">
+                    <div class="admin-metric">
+                        <h3>Add Portfolio Project</h3>
+                        <p class="admin-helper">Create a new project card and publish it directly to the portfolio page in this browser.</p>
+                        <form id="admin-project-form">
+                            <div class="admin-form-grid">
+                                <div class="admin-field">
+                                    <label for="project-name">Project Name</label>
+                                    <input type="text" id="project-name" class="form-input" required>
+                                </div>
+                                <div class="admin-field">
+                                    <label for="project-category">Category</label>
+                                    <input type="text" id="project-category" class="form-input" placeholder="Web App, E-commerce, Branding" required>
+                                </div>
+                                <div class="admin-field full">
+                                    <label for="project-description">Short Description</label>
+                                    <textarea id="project-description" class="form-input" maxlength="180" required></textarea>
+                                </div>
+                                <div class="admin-field">
+                                    <label for="project-link">Project Link</label>
+                                    <input type="url" id="project-link" class="form-input" placeholder="https://example.com/project">
+                                </div>
+                                <div class="admin-field">
+                                    <label for="project-status">Hosting Status</label>
+                                    <select id="project-status" class="form-input">
+                                        <option value="pending">Not Yet Hosted</option>
+                                        <option value="live">Live Project</option>
+                                    </select>
+                                </div>
+                                <div class="admin-field full">
+                                    <label for="project-image">Project Image</label>
+                                    <input type="file" id="project-image" class="form-input" accept="image/*" required>
+                                    <p class="admin-upload-note">Images are stored in browser storage for this demo workflow.</p>
+                                </div>
+                            </div>
+                            <div class="admin-form-actions">
+                                <button type="submit" class="btn btn-primary">Upload Project</button>
+                                <a href="Portfolio.html" class="btn btn-outline">Open Portfolio</a>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="admin-side-bottom">
+                        <div class="admin-metric">
+                                <h3>Pending Launches</h3>
+                                <p class="metric-value">03</p>
+                                <p>Three portfolio entries still show the temporary not hosted state.</p>
+                        </div>
+                        <div class="admin-metric">
+                            <h3>Admin Notes</h3>
+                            <p>Use this page as the internal landing area for future admin actions, reporting, or content management tools.</p>
+                            <a href="Portfolio.html" class="btn btn-primary">Review Portfolio</a>
+                        </div>
+                    </div>
+                    <div class="admin-metric">
+                        <h3>Uploaded Projects</h3>
+                        <p class="admin-helper">Manage the projects you have added from this admin screen.</p>
+                        <div class="admin-projects-list" id="admin-projects-list"></div>
+                        <div class="admin-empty" id="admin-projects-empty">No admin-uploaded projects yet.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <div class="logo-container">
+                    <div class="logo-placeholder">
+                        <svg width="24" height="24" viewBox="0 0 40 40" fill="none">
+                            <rect width="40" height="40" rx="8" fill="url(#footer-logo-gradient)" />
+                            <path d="M12 28L20 12L28 28" stroke="white" stroke-width="3" />
+                            <defs>
+                                <linearGradient id="footer-logo-gradient" x1="0" y1="0" x2="40" y2="40">
+                                    <stop stop-color="#3D5AFE" />
+                                    <stop offset="1" stop-color="#00C6FF" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                    </div>
+                    <span class="brand-name">SkyBridge <span class="accent">Technologies</span></span>
+                </div>
+                <p class="footer-desc">Building the infrastructure for the digital era since 2020.</p>
+            </div>
+
+            <div class="footer-links">
+                <h4>Products</h4>
+                <ul>
+                    <li><a href="#">Bridge API</a></li>
+                    <li><a href="#">Cloud Sync</a></li>
+                    <li><a href="#">Security Shield</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-links">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2024 SkyBridge Technologies. All rights reserved.</p>
+            <div class="social-links">
+                <a href="#">Twitter</a>
+                <a href="#">LinkedIn</a>
+                <a href="#">GitHub</a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="modal-overlay" id="auth-modal">
+        <div class="modal-window auth-modal-window">
+            <button class="modal-close" onclick="closeSignInModal()" title="Close">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            <div class="auth-header">
+                <h2>Welcome Back</h2>
+                <p>Sign in to your SkyBridge account</p>
+            </div>
+
+            <div class="social-auth">
+                <button class="social-btn" id="google-login">
+                    <svg width="20" height="20" viewBox="0 0 48 48">
+                        <path fill="#FFC107"
+                            d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z" />
+                        <path fill="#FF3D00"
+                            d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z" />
+                        <path fill="#4CAF50"
+                            d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z" />
+                        <path fill="#1976D2"
+                            d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571l6.19,5.238C40.483,35.535,44,30.349,44,24C44,22.659,43.862,21.35,43.611,20.083z" />
+                    </svg>
+                    Continue with Google
+                </button>
+                <button class="social-btn" id="github-login">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.362.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+                    </svg>
+                    Continue with GitHub
+                </button>
+            </div>
+
+            <div class="auth-divider">
+                <span>OR</span>
+            </div>
+
+            <form id="auth-form" class="contact-form auth-form">
+                <input type="email" placeholder="Business Email" required class="form-input">
+                <input type="password" placeholder="Password" required class="form-input">
+                <button type="submit" class="btn btn-primary btn-lg">Sign In</button>
+                <div class="auth-footer">
+                    <p>Don't have an account? <a href="javascript:void(0)">Start Free Trial</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="settings-modal">
+        <div class="modal-window settings-modal-window">
+            <button class="modal-close" onclick="closeSettingsModal()" title="Close">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            <div class="settings-header">
+                <h2>Account Settings</h2>
+                <p>Manage your bridge preferences and infrastructure details.</p>
+            </div>
+            <div class="settings-body">
+                <div class="settings-section">
+                    <h3>General Profile</h3>
+                    <div class="settings-row">
+                        <div class="settings-field">
+                            <label for="settings-name">Display Name</label>
+                            <input type="text" class="form-input" id="settings-name" value="Admin Desk"
+                                placeholder="e.g. Alexander Pierce">
+                        </div>
+                        <div class="settings-field">
+                            <label for="settings-org">Organization Name</label>
+                            <input type="text" class="form-input" id="settings-org"
+                                placeholder="e.g. SkyBridge Enterprise Ltd.">
+                        </div>
+                        <div class="settings-field">
+                            <label for="settings-workspace">Default Workspace</label>
+                            <input type="text" class="form-input" id="settings-workspace" value="Admin Operations"
+                                placeholder="e.g. Core-Production-Cluster">
+                        </div>
+                    </div>
+                </div>
+                <div class="settings-section">
+                    <h3>Infrastructure & Integration</h3>
+                    <div class="settings-row">
+                        <div class="settings-field">
+                            <label for="settings-region">Primary Infrastructure Region</label>
+                            <input type="text" class="form-input" id="settings-region"
+                                placeholder="e.g. AWS us-east-1 (N. Virginia)">
+                        </div>
+                        <div class="settings-field">
+                            <label for="settings-api">API Visibility Mode</label>
+                            <select class="form-input" id="settings-api" aria-label="API Key Visibility">
+                                <option>Hidden (Always mask)</option>
+                                <option>Show on hover</option>
+                                <option>Public (For local dev)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="settings-footer">
+                <button class="btn btn-outline" onclick="closeSettingsModal()">Cancel</button>
+                <button class="btn btn-primary" id="save-settings-btn">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
